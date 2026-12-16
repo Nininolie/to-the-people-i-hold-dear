@@ -37,7 +37,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 </head>
 <body>
 <div class="wrap">
-  <h1>✉ BẠN CÓ MỘT LÁ THƯ ✉</h1>
+  <h1 id="t1">✉ BẠN CÓ MỘT LÁ THƯ ✉</h1>
   <div class="stage">
     <canvas id="c" width="160" height="90"></canvas>
     <button id="open" type="button">MỞ</button>
@@ -45,12 +45,13 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
   <div class="tools">
     <button class="btn" id="skip" type="button">Bỏ qua ▶</button>
     <button class="btn" id="replay" type="button">↻ Xem lại</button>
+    <button class="btn" id="lang" type="button" style="position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:6">🌐 EN</button>
   </div>
 </div>
 
 <div id="modal" role="dialog" aria-modal="true">
   <div class="letter">
-    <h2>MỘT LỜI MỜI GỬI ĐẾN NGƯỜI BẠN CỦA TUI ♡</h2>
+    <h2 id="lh">MỘT LỜI MỜI GỬI ĐẾN NGƯỜI BẠN CỦA TUI ♡</h2><div id="lb">
     <p><b>Gửi bạn,</b></p>
     <p>Vậy là cuối cùng tui cũng sắp tốt nghiệp rồi!</p>
     <p>Sau một chặng đường khá dài, tui sắp bước sang một chương mới của cuộc đời. Và trong một dịp đặc biệt như thế này, tui rất muốn có sự hiện diện của những người bạn mà tui yêu quý.</p>
@@ -62,7 +63,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
       <p style="margin:0"><b>Địa điểm:</b> Trường Đại học Khoa học Tự Nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh.<br>Địa chỉ: 227 Nguyễn Văn Cừ, Phường 04, Quận 5, Thành phố Hồ Chí Minh, Việt Nam.<br>Link GG map: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p>
     </div>
     <p class="sign" style="margin-top:12px">Thương mến,<br>Phạm Thị Kiều Nhi ♡</p>
-    <button class="btn close" id="close" type="button">ĐÓNG</button>
+    </div><button class="btn close" id="close" type="button">ĐÓNG</button>
   </div>
 </div>
 
@@ -122,6 +123,10 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 var m=document.getElementById('modal');
+var $=function(i){return document.getElementById(i)},L='vi',lb=$('lb');
+var VI={t1:'✉ BẠN CÓ MỘT LÁ THƯ ✉',skip:'Bỏ qua ▶',replay:'↻ Xem lại',open:'MỞ',close:'ĐÓNG',lh:'MỘT LỜI MỜI GỬI ĐẾN NGƯỜI BẠN CỦA TUI ♡',lang:'🌐 EN',lb:lb.innerHTML};
+var EN={t1:'✉ YOU’VE GOT A LETTER ✉',skip:'Skip ▶',replay:'↻ Replay',open:'OPEN',close:'CLOSE',lh:'AN INVITATION FOR MY DEAR FRIEND ♡',lang:'🌐 VI',lb:'<p><b>Dear friend,</b></p><p>I’m finally about to graduate!</p><p>After quite a long journey, I’m stepping into a new chapter of my life. And on a special occasion like this, I would love to have the friends I cherish by my side.</p><p>Maybe as time goes by, each of us will be busy with our own journeys, reach new milestones and meet new friends. But I still want to keep this moment with familiar faces, so that someday, when we look back, we can smile and remember that we once had a truly beautiful time together~</p><p>To me, having you there is already a wonderful gift.</p><p>I hope you can come! I’m really looking forward to seeing you on that day~</p><div class="info"><p><b>Time:</b> December 27, 2026, 10:00 AM – 12:00 PM</p><p style="margin:0"><b>Location:</b> University of Science, Vietnam National University, Ho Chi Minh City.<br>Address: 227 Nguyen Van Cu Street, Ward 4, District 5, Ho Chi Minh City, Vietnam.<br>Google Maps: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p></div><p class="sign" style="margin-top:12px">With love,<br>Phạm Thị Kiều Nhi ♡</p>'};
+$('lang').onclick=function(){L=L==='vi'?'en':'vi';var D=L==='vi'?VI:EN;$('t1').textContent=D.t1;$('skip').textContent=D.skip;$('replay').textContent=D.replay;$('open').textContent=D.open;$('close').textContent=D.close;$('lh').textContent=D.lh;$('lang').textContent=D.lang;lb.innerHTML=D.lb;document.documentElement.lang=L};
 openBtn.onclick=function(){m.classList.add('on')};
 document.getElementById('close').onclick=function(){m.classList.remove('on');if(gs===null)gs=performance.now()};
 m.onclick=function(e){if(e.target===m){m.classList.remove('on');if(gs===null)gs=performance.now()}};
