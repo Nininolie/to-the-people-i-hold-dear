@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>To the people I hold dear ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Trang thư mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho một người bạn, bấm chữ Mở để đọc lá thư mời cùng thời gian và địa điểm lễ tốt nghiệp. Giống thiệp mời điện tử, e-card pixel art.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pink:#db2777;--txt:#111827;--bg:#eaf2ff;--ink:#1e3a8a;--blue:#3b82f6;--paper:#ffffff;--soft:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{--pink:#f9a8d4;--txt:#f1f5f9;--bg:#0b1b45;--ink:#dbeafe;--blue:#60a5fa;--paper:#10275e;--soft:#16336f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Calibri,Nunito,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:720px;text-align:center}
+h1{color:var(--pink);font-size:clamp(15px,3.6vw,22px);letter-spacing:2px;margin:0 0 14px}
+.stage{position:relative;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--blue);background:#bfdbfe}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+#open{position:absolute;left:58.7%;top:14%;transform:translateX(-50%);display:none;font:800 clamp(16px,3.6vw,24px) Calibri,Nunito,"Segoe UI",sans-serif;letter-spacing:3px;background:#fff;color:#1e3a8a;border:3px solid #1e3a8a;box-shadow:4px 4px 0 #3b82f6;padding:6px 16px;cursor:pointer;animation:bob 1s steps(2) infinite}
+#open:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-6px;border:6px solid transparent;border-top-color:#1e3a8a;border-bottom:0}
+#open:hover{background:#dbeafe}
+@keyframes bob{50%{margin-top:-6px}}
+.tools{margin-top:16px;display:flex;gap:10px;justify-content:center}
+.btn{font:700 15px Calibri,Nunito,"Segoe UI",sans-serif;background:var(--soft);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--blue);padding:6px 12px;cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(59,130,246,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#modal.on{display:flex}
+.letter{background:var(--paper);color:var(--txt);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px 22px 18px;text-align:left;line-height:1.65;font-size:17px;animation:pop .35s steps(5)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.letter h2{color:var(--pink);margin:0 0 12px;font-size:20px;text-align:center;letter-spacing:0;border-bottom:3px dashed var(--blue);padding-bottom:10px}
+.letter p{margin:0 0 10px}
+.info{background:var(--soft);border:3px solid var(--blue);padding:10px 12px}
+.info a{color:var(--blue);font-weight:bold;word-break:break-all}
+.sign{text-align:right;font-weight:bold;color:var(--pink)}
+.close{display:block;margin:12px auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✉ BẠN CÓ MỘT LÁ THƯ ✉</h1>
+  <div class="stage">
+    <canvas id="c" width="160" height="90"></canvas>
+    <button id="open" type="button">MỞ</button>
+  </div>
+  <div class="tools">
+    <button class="btn" id="skip" type="button">Bỏ qua ▶</button>
+    <button class="btn" id="replay" type="button">↻ Xem lại</button>
+  </div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="letter">
+    <h2>MỘT LỜI MỜI GỬI ĐẾN NGƯỜI BẠN CỦA TUI ♡</h2>
+    <p><b>Gửi bạn,</b></p>
+    <p>Vậy là cuối cùng tui cũng sắp tốt nghiệp rồi!</p>
+    <p>Sau một chặng đường khá dài, tui sắp bước sang một chương mới của cuộc đời. Và trong một dịp đặc biệt như thế này, tui rất muốn có sự hiện diện của những người bạn mà tui yêu quý.</p>
+    <p>Có thể sau này mỗi người sẽ bận rộn với những hành trình riêng, sẽ có thêm nhiều cột mốc mới và gặp gỡ thêm nhiều người bạn mới. Nhưng tui vẫn muốn lưu giữ khoảnh khắc này cùng những gương mặt thân quen, để một ngày nào đó khi nhìn lại, chúng mình có thể mỉm cười và nhớ rằng đã từng có một khoảng thời gian thật đẹp bên nhau~</p>
+    <p>Đối với tui, có bạn ở đó đã là một món quà rất tuyệt vời rồi.</p>
+    <p>Hy vọng bạn có thể đến nhé! Rất mong được gặp bạn vào ngày hôm ấy~</p>
+    <div class="info">
+      <p><b>Thời gian:</b> Ngày 27/12/2026, 10 giờ-12 giờ</p>
+      <p style="margin:0"><b>Địa điểm:</b> Trường Đại học Khoa học Tự Nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh.<br>Địa chỉ: 227 Nguyễn Văn Cừ, Phường 04, Quận 5, Thành phố Hồ Chí Minh, Việt Nam.<br>Link GG map: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p>
+    </div>
+    <p class="sign" style="margin-top:12px">Thương mến,<br>Phạm Thị Kiều Nhi ♡</p>
+    <button class="btn close" id="close" type="button">ĐÓNG</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var cv=document.getElementById('c'),g=cv.getContext('2d');
+var NAVY='#1e3a8a',BLUE='#3b82f6',LIGHT='#bfdbfe',WHITE='#ffffff';
+var girl=["....oooo....","..ookkkkoo..",".okkkkkkkko.",".okkwwwwkko.",".okwwwwwwko.",".okwewwewko.",".okpwwwwpko.","..oowwwwoo..","..obbbbbbo..",".owbbbbbbwo.",".owbbbbbbwo.","..obbbbbbo..","..obbbbbbo..","..ollllllo..","...ow..wo...","...oo..oo..."];
+var friend=["...oooooo...","..okkkkkko..",".okkkkkkkko.",".okkwwwwkko.",".okkwwwwkko.",".okwewwewko.",".okpwwwwpko.","..okwwwwko..","..ollllllo..",".owllllllwo.",".owllllllwo.","..ollllllo..","..obbbbbbo..","..obbbbbbo..","...ob..bo...","...oo..oo..."];
+var env=["oooooooo","owoooowo","owwoowwo","owwwwwwo","owwwwwwo","oooooooo"];
+var heart=["bb.bb","bbbbb",".bbb.","..b.."];
+var palG={p:'#f9a8d4',n:'#1d4ed8',o:NAVY,k:'#111827',w:WHITE,e:NAVY,b:'#f472b6',l:'#fcd34d'};
+var palF={p:'#f9a8d4',o:NAVY,k:'#111827',w:WHITE,e:NAVY,b:'#a78bfa',l:'#6ee7b7'};
+var palE={o:NAVY,w:WHITE};
+var palH={b:'#60a5fa'};
+var cap=["..oooooooooo..","oooooooooooooo","..oooooooooo..","............ll","............ll"];
+var gown=["..onnwwnno..",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.","..oooooooo.."];
+var dip=["owwwwo"];
+function drawGirl(x,y,grad){spr(girl,palG,x,y);if(grad){spr(gown,palG,x,y+8);spr(cap,palG,x-1,y-2);spr(dip,palG,x+10,y+10)}}
+function spr(rows,pal,x,y){for(var r=0;r<rows.length;r++){for(var c=0;c<rows[r].length;c++){var ch=rows[r][c];if(ch!=='.'&&pal[ch]){g.fillStyle=pal[ch];g.fillRect(Math.round(x)+c,Math.round(y)+r,1,1);}}}}
+function cloud(x,y){g.fillStyle=WHITE;g.fillRect(x+3,y,10,3);g.fillRect(x,y+3,18,3);g.fillRect(x+5,y-2,6,2)}
+var GROUND=70,GY=GROUND-16,FX=90,gs=null,start=performance.now(),openBtn=document.getElementById('open'),shown=false;
+function lerp(a,b,t){return a+(b-a)*Math.max(0,Math.min(1,t))}
+function extras(t,gx){
+ if(t>=0&&t<900){for(var i=0;i<6;i++){var a=i*1.05+t/120,sx=Math.round(gx+6+Math.cos(a)*11),sy=Math.round(GY+8+Math.sin(a)*11);g.fillStyle=WHITE;g.fillRect(sx,sy-1,1,3);g.fillRect(sx-1,sy,3,1);g.fillStyle=BLUE;g.fillRect(sx,sy,1,1)}}
+ if(t>2200){var px=116,py=Math.round(lerp(-46,6,(t-2200)/500));g.fillStyle=NAVY;g.fillRect(px-1,py-1,42,46);g.fillStyle=WHITE;g.fillRect(px,py,40,44);g.fillStyle='#93c5fd';g.fillRect(px+4,py+4,32,28);g.fillStyle=BLUE;g.fillRect(px+4,py+26,32,6);drawGirl(px+5,py+10,true);spr(friend,palF,px+21,py+10);spr(heart,palH,px+18,py+35)}
+ if(t>=1900&&t<2400){g.globalAlpha=1-(t-1900)/500;g.fillStyle=WHITE;g.fillRect(0,0,160,90);g.globalAlpha=1}
+}
+function frame(now){
+ var t=now-start;
+ g.fillStyle='#bfdbfe';g.fillRect(0,0,160,90);
+ g.fillStyle='#dbeafe';g.fillRect(0,28,160,22);
+ g.fillStyle='#eff6ff';g.fillRect(0,50,160,20);
+ var d=now/400;
+ cloud((20+d)%190-25,10);cloud((100+d*0.7)%190-25,22);cloud((60+d*0.5)%190-25,36);
+ g.fillStyle=BLUE;g.fillRect(0,GROUND,160,20);
+ g.fillStyle=WHITE;for(var i=0;i<160;i+=8){g.fillRect(i,GROUND+4,4,1);g.fillRect(i+4,GROUND+10,4,1)}
+ g.fillStyle=NAVY;g.fillRect(0,GROUND,160,1);
+ var gx=lerp(-14,74,t/3500),walking=t<3500;
+ var gb=walking?(Math.floor(t/150)%2):0;
+ var fb=Math.floor(t/450)%2;
+ var u=gs===null?-1:now-gs,hop=(u>1100&&u<1900)?-(Math.floor(u/200)%2)*2:0;
+ var gv=lerp(0,1,(t-4000)/800);
+ spr(friend,palF,FX,GY+fb+hop);
+ drawGirl(gx,GY+gb+hop,u>=400);
+ var ex,ey;
+ if(t<4000){ex=gx+10;ey=GY+8+gb}
+ else if(t<4800){ex=lerp(gx+10,FX-2,gv);ey=lerp(GY+8,GY+9+fb,gv)-Math.sin(gv*Math.PI)*5}
+ else{ex=FX-2;ey=GY+9+fb+hop}
+ spr(env,palE,ex,ey);
+ if(t>4800){
+  for(var h=0;h<3;h++){var p=((t-4800)/900+h/3)%1;spr(heart,palH,FX+4+h*8-4+Math.sin(p*6+h)*3,GY-2-p*22)}
+  if(!shown){shown=true;openBtn.style.display='block'}
+  extras(u,gx);
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+var m=document.getElementById('modal');
+openBtn.onclick=function(){m.classList.add('on')};
+document.getElementById('close').onclick=function(){m.classList.remove('on');if(gs===null)gs=performance.now()};
+m.onclick=function(e){if(e.target===m){m.classList.remove('on');if(gs===null)gs=performance.now()}};
+document.getElementById('skip').onclick=function(){start=performance.now()-5000};
+document.getElementById('replay').onclick=function(){start=performance.now();gs=null;shown=false;openBtn.style.display='none'};
+})();
+</script>
+</body>
+</html>
