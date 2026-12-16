@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>To the people I hold dear ♡</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Thiệp mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho bạn, bấm Mở để đọc thư, ảnh polaroid bay ra hai bên, có nhạc nền nhỏ và nút đổi tiếng Việt hoặc tiếng Anh. Giống e-card, graduation invitation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--pink:#db2777;--txt:#111827;--bg:#eaf2ff;--ink:#1e3a8a;--blue:#3b82f6;--paper:#ffffff;--soft:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -135,7 +134,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-/* ---------- Polaroid: ảnh lấy từ thư mục photos/ (1.jpg, 2.jpg ... tối đa 30) ---------- */
+/* ---------- Polaroid: ảnh lấy từ thư mục photos/ ( đặt tên 1.jpg, 2.jpg ... tối đa 30) ---------- */
 var MAXP=30,EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'],PH=[],pols=[];
 function probe(n){if(n>MAXP)return;var got=0;EXT.forEach(function(e){var src='photos/'+n+'.'+e,im=new Image();im.onload=function(){if(!got){got=1;PH.push(src);probe(n+1)}};im.src=src})}
 probe(1);
@@ -156,7 +155,7 @@ function showPol(anim){
   var col=document.createElement('div');col.className='col '+(side?'dn':'up');
   for(var c=0;c<2;c++)set.forEach(function(sr,i){var el=document.createElement('div');el.className='pol';el.style.transform='rotate('+rots[i]+'deg)';var im=document.createElement('img');im.src=sr;im.alt='';el.appendChild(im);col.appendChild(el)});
   outer.appendChild(col);$('modal').appendChild(outer);pols.push(outer);
-  var dur=col.offsetHeight/2/28;col.style.animationDuration=dur+'s';col.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';
+  var dur=col.offsetHeight/2/40;col.style.animationDuration=dur+'s';col.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';
   if(anim&&outer.animate)outer.animate([{transform:'translateX('+(vw/2-(x+pw/2))+'px) scale(.2)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:1000,delay:400+side*200,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'});
  });
 }
