@@ -4,17 +4,15 @@
 <meta charset="utf-8">
 <title>To the people I hold dear ♡</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Trang thư mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho một người bạn, bấm chữ Mở để đọc lá thư mời cùng thời gian và địa điểm lễ tốt nghiệp. Giống thiệp mời điện tử, e-card pixel art.">
+<meta name="claude:search" content="Thiệp mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho bạn, bấm Mở để đọc thư, ảnh polaroid bay ra hai bên, có nhạc nền nhỏ và nút đổi tiếng Việt hoặc tiếng Anh. Giống e-card, graduation invitation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--pink:#db2777;--txt:#111827;--bg:#eaf2ff;--ink:#1e3a8a;--blue:#3b82f6;--paper:#ffffff;--soft:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-
-:root[data-theme="dark"]{--pink:#f9a8d4;--txt:#f1f5f9;--bg:#0b1b45;--ink:#dbeafe;--blue:#60a5fa;--paper:#10275e;--soft:#16336f}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Calibri,Nunito,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}
 .wrap{width:100%;max-width:720px;text-align:center}
-h1{color:var(--pink);font-size:clamp(15px,3.6vw,22px);letter-spacing:2px;margin:0 0 14px}
+h1{color:var(--pink);font-size:clamp(15px,3.6vw,22px);letter-spacing:1px;margin:0 0 14px}
 .stage{position:relative;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--blue);background:#bfdbfe}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 #open{position:absolute;left:58.7%;top:14%;transform:translateX(-50%);display:none;font:800 clamp(16px,3.6vw,24px) Calibri,Nunito,"Segoe UI",sans-serif;letter-spacing:3px;background:#fff;color:#1e3a8a;border:3px solid #1e3a8a;box-shadow:4px 4px 0 #3b82f6;padding:6px 16px;cursor:pointer;animation:bob 1s steps(2) infinite}
@@ -23,9 +21,11 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 @keyframes bob{50%{margin-top:-6px}}
 .tools{margin-top:16px;display:flex;gap:10px;justify-content:center}
 .btn{font:700 15px Calibri,Nunito,"Segoe UI",sans-serif;background:var(--soft);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--blue);padding:6px 12px;cursor:pointer}
-#modal{position:fixed;inset:0;background:rgba(59,130,246,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:6;display:flex;gap:8px}
+#mus{display:none}
+#modal{position:fixed;inset:0;background:rgba(59,130,246,.35);display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow:hidden}
 #modal.on{display:flex}
-.letter{background:var(--paper);color:var(--txt);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px 22px 18px;text-align:left;line-height:1.65;font-size:17px;animation:pop .35s steps(5)}
+.letter{position:relative;z-index:2;background:var(--paper);color:var(--txt);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--blue);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:22px 22px 18px;text-align:left;line-height:1.65;font-size:17px;animation:pop .35s steps(5)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .letter h2{color:var(--pink);margin:0 0 12px;font-size:20px;text-align:center;letter-spacing:0;border-bottom:3px dashed var(--blue);padding-bottom:10px}
 .letter p{margin:0 0 10px}
@@ -33,6 +33,8 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .info a{color:var(--blue);font-weight:bold;word-break:break-all}
 .sign{text-align:right;font-weight:bold;color:var(--pink)}
 .close{display:block;margin:12px auto 0}
+.pol{position:absolute;z-index:1;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--blue);padding:6px 6px 22px;pointer-events:none}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
 </style>
 </head>
 <body>
@@ -45,8 +47,11 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
   <div class="tools">
     <button class="btn" id="skip" type="button">Bỏ qua ▶</button>
     <button class="btn" id="replay" type="button">↻ Xem lại</button>
-    <button class="btn" id="lang" type="button" style="position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:6">🌐 EN</button>
   </div>
+</div>
+<div class="top">
+  <button class="btn" id="mus" type="button" aria-label="Nhạc / Music">🔊</button>
+  <button class="btn" id="lang" type="button">🌐 EN</button>
 </div>
 
 <div id="modal" role="dialog" aria-modal="true">
@@ -69,23 +74,24 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 
 <script>
 (function(){
-var cv=document.getElementById('c'),g=cv.getContext('2d');
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),g=cv.getContext('2d');
 var NAVY='#1e3a8a',BLUE='#3b82f6',LIGHT='#bfdbfe',WHITE='#ffffff';
 var girl=["....oooo....","..ookkkkoo..",".okkkkkkkko.",".okkwwwwkko.",".okwwwwwwko.",".okwewwewko.",".okpwwwwpko.","..oowwwwoo..","..obbbbbbo..",".owbbbbbbwo.",".owbbbbbbwo.","..obbbbbbo..","..obbbbbbo..","..ollllllo..","...ow..wo...","...oo..oo..."];
 var friend=["...oooooo...","..okkkkkko..",".okkkkkkkko.",".okkwwwwkko.",".okkwwwwkko.",".okwewwewko.",".okpwwwwpko.","..okwwwwko..","..ollllllo..",".owllllllwo.",".owllllllwo.","..ollllllo..","..obbbbbbo..","..obbbbbbo..","...ob..bo...","...oo..oo..."];
 var env=["oooooooo","owoooowo","owwoowwo","owwwwwwo","owwwwwwo","oooooooo"];
 var heart=["bb.bb","bbbbb",".bbb.","..b.."];
+var cap=["..oooooooooo..","oooooooooooooo","..oooooooooo..","............ll","............ll"];
+var gown=["..onnwwnno..",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.","..oooooooo.."];
+var dip=["owwwwo"];
 var palG={p:'#f9a8d4',n:'#1d4ed8',o:NAVY,k:'#111827',w:WHITE,e:NAVY,b:'#f472b6',l:'#fcd34d'};
 var palF={p:'#f9a8d4',o:NAVY,k:'#111827',w:WHITE,e:NAVY,b:'#a78bfa',l:'#6ee7b7'};
 var palE={o:NAVY,w:WHITE};
 var palH={b:'#60a5fa'};
-var cap=["..oooooooooo..","oooooooooooooo","..oooooooooo..","............ll","............ll"];
-var gown=["..onnwwnno..",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.",".onnnnnnnno.","..oooooooo.."];
-var dip=["owwwwo"];
-function drawGirl(x,y,grad){spr(girl,palG,x,y);if(grad){spr(gown,palG,x,y+8);spr(cap,palG,x-1,y-2);spr(dip,palG,x+10,y+10)}}
 function spr(rows,pal,x,y){for(var r=0;r<rows.length;r++){for(var c=0;c<rows[r].length;c++){var ch=rows[r][c];if(ch!=='.'&&pal[ch]){g.fillStyle=pal[ch];g.fillRect(Math.round(x)+c,Math.round(y)+r,1,1);}}}}
+function drawGirl(x,y,grad){spr(girl,palG,x,y);if(grad){spr(gown,palG,x,y+8);spr(cap,palG,x-1,y-2);spr(dip,palG,x+10,y+10)}}
 function cloud(x,y){g.fillStyle=WHITE;g.fillRect(x+3,y,10,3);g.fillRect(x,y+3,18,3);g.fillRect(x+5,y-2,6,2)}
-var GROUND=70,GY=GROUND-16,FX=90,gs=null,start=performance.now(),openBtn=document.getElementById('open'),shown=false;
+var GROUND=70,GY=GROUND-16,FX=90,gs=null,start=performance.now(),openBtn=$('open'),shown=false;
 function lerp(a,b,t){return a+(b-a)*Math.max(0,Math.min(1,t))}
 function extras(t,gx){
  if(t>=0&&t<900){for(var i=0;i<6;i++){var a=i*1.05+t/120,sx=Math.round(gx+6+Math.cos(a)*11),sy=Math.round(GY+8+Math.sin(a)*11);g.fillStyle=WHITE;g.fillRect(sx,sy-1,1,3);g.fillRect(sx-1,sy,3,1);g.fillStyle=BLUE;g.fillRect(sx,sy,1,1)}}
@@ -122,16 +128,62 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-var m=document.getElementById('modal');
-var $=function(i){return document.getElementById(i)},L='vi',lb=$('lb');
+
+/* ---------- Polaroid: ảnh lấy từ thư mục photos/ (1.jpg, 2.jpg ... tối đa 8) ---------- */
+var MAXP=8,EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'],PH=[],pols=[];
+function probe(i,done){var k=0;(function nx(){if(k>=EXT.length)return done();var s='photos/'+i+'.'+EXT[k++],im=new Image();im.onload=function(){PH[i]=s;done()};im.onerror=nx;im.src=s})()}
+var pend=MAXP;for(var i=1;i<=MAXP;i++)probe(i,function(){if(--pend===0)PH=PH.filter(Boolean)});
+function ph(c){var H=['0110110','1111111','1111111','0111110','0011100','0001000'],r='';for(var y=0;y<6;y++)for(var x=0;x<7;x++)if(H[y][x]==='1')r+='<rect x="'+(22+x*8)+'" y="'+(26+y*8)+'" width="8" height="8" fill="#fff"/>';return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="crispEdges"><rect width="100" height="100" fill="'+c+'"/>'+r+'</svg>')}
+function place(){
+ var vw=innerWidth,vh=innerHeight,lw=Math.min(560,vw-32),zone=(vw-lw)/2,narrow=zone<130,n=Math.ceil(pols.length/2)||1;
+ var pw=narrow?80:Math.min(150,zone-30);pw=Math.max(60,Math.min(pw,vh/n*0.78-22));
+ pols.forEach(function(p){
+  var h=pw+16,x=narrow?(p.side?vw-pw*0.7-p.jx*12:-pw*0.3+p.jx*12):(p.side?vw-zone+8+(zone-pw-16)*p.jx:8+(zone-pw-16)*p.jx);
+  var cy=(p.slot+0.5)/n*vh+p.jy*(vh/n*0.12),y=Math.max(8,Math.min(vh-h-8,cy-h/2));
+  var e=p.el;e.style.width=pw+'px';e.style.left=x+'px';e.style.top=y+'px';e.style.transform='rotate('+p.rot+'deg)';
+  p.dx=vw/2-(x+pw/2);p.dy=vh/2-(y+h/2);
+ });
+}
+function clearPol(){pols.forEach(function(p){p.el.remove()});pols=[]}
+function showPol(){
+ clearPol();
+ var narrow=innerWidth<700,list=PH.length?PH.slice(0,narrow?6:MAXP):['#bfdbfe','#fbcfe8','#a7f3d0','#fde68a','#c4b5fd','#fecaca'].map(ph);
+ list.forEach(function(src,i){
+  var el=document.createElement('div');el.className='pol';var im=document.createElement('img');im.src=src;im.alt='';el.appendChild(im);$('modal').appendChild(el);
+  pols.push({el:el,side:i%2,slot:Math.floor(i/2),jx:Math.random(),jy:Math.random()*2-1,rot:(5+Math.random()*9)*(Math.random()<.5?-1:1)});
+ });
+ place();
+ var order=pols.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+ order.forEach(function(idx,k){var p=pols[idx];p.el.animate([{transform:'translate('+p.dx+'px,'+p.dy+'px) scale(.2) rotate(0deg)',opacity:0},{opacity:1,offset:.2},{transform:'translate(0,0) scale(1) rotate('+p.rot+'deg)',opacity:1}],{duration:900,delay:450+k*170,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'})});
+}
+addEventListener('resize',function(){if(pols.length)place()});
+
+/* ---------- Nhạc nền: file music.mp3 cùng thư mục với index.html ---------- */
+var au=null,muted=false,mus=$('mus');
+function startMusic(){
+ if(au)return;
+ au=new Audio('music.mp3');au.loop=true;au.volume=0;
+ au.addEventListener('error',function(){mus.style.display='none'});
+ var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});
+ mus.style.display='block';
+ var v=0,iv=setInterval(function(){v=Math.min(.18,v+.01);au.volume=v;if(v>=.18)clearInterval(iv)},150);
+}
+mus.onclick=function(){if(!au)return;muted=!muted;au.muted=muted;mus.textContent=muted?'🔇':'🔊'};
+
+/* ---------- Mở / đóng thư ---------- */
+var m=$('modal');
+function closeLetter(){m.classList.remove('on');clearPol();if(gs===null)gs=performance.now()}
+openBtn.onclick=function(){m.classList.add('on');showPol();startMusic()};
+$('close').onclick=closeLetter;
+m.onclick=function(e){if(e.target===m)closeLetter()};
+$('skip').onclick=function(){start=performance.now()-5000};
+$('replay').onclick=function(){start=performance.now();gs=null;shown=false;openBtn.style.display='none'};
+
+/* ---------- Đổi ngôn ngữ ---------- */
+var L='vi',lb=$('lb');
 var VI={t1:'✉ BẠN CÓ MỘT LÁ THƯ ✉',skip:'Bỏ qua ▶',replay:'↻ Xem lại',open:'MỞ',close:'ĐÓNG',lh:'MỘT LỜI MỜI GỬI ĐẾN NGƯỜI BẠN CỦA TUI ♡',lang:'🌐 EN',lb:lb.innerHTML};
 var EN={t1:'✉ YOU’VE GOT A LETTER ✉',skip:'Skip ▶',replay:'↻ Replay',open:'OPEN',close:'CLOSE',lh:'AN INVITATION FOR MY DEAR FRIEND ♡',lang:'🌐 VI',lb:'<p><b>Dear friend,</b></p><p>I’m finally about to graduate!</p><p>After quite a long journey, I’m stepping into a new chapter of my life. And on a special occasion like this, I would love to have the friends I cherish by my side.</p><p>Maybe as time goes by, each of us will be busy with our own journeys, reach new milestones and meet new friends. But I still want to keep this moment with familiar faces, so that someday, when we look back, we can smile and remember that we once had a truly beautiful time together~</p><p>To me, having you there is already a wonderful gift.</p><p>I hope you can come! I’m really looking forward to seeing you on that day~</p><div class="info"><p><b>Time:</b> December 27, 2026, 10:00 AM – 12:00 PM</p><p style="margin:0"><b>Location:</b> University of Science, Vietnam National University, Ho Chi Minh City.<br>Address: 227 Nguyen Van Cu Street, Ward 4, District 5, Ho Chi Minh City, Vietnam.<br>Google Maps: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p></div><p class="sign" style="margin-top:12px">With love,<br>Phạm Thị Kiều Nhi ♡</p>'};
-$('lang').onclick=function(){L=L==='vi'?'en':'vi';var D=L==='vi'?VI:EN;$('t1').textContent=D.t1;$('skip').textContent=D.skip;$('replay').textContent=D.replay;$('open').textContent=D.open;$('close').textContent=D.close;$('lh').textContent=D.lh;$('lang').textContent=D.lang;lb.innerHTML=D.lb;document.documentElement.lang=L};
-openBtn.onclick=function(){m.classList.add('on')};
-document.getElementById('close').onclick=function(){m.classList.remove('on');if(gs===null)gs=performance.now()};
-m.onclick=function(e){if(e.target===m){m.classList.remove('on');if(gs===null)gs=performance.now()}};
-document.getElementById('skip').onclick=function(){start=performance.now()-5000};
-document.getElementById('replay').onclick=function(){start=performance.now();gs=null;shown=false;openBtn.style.display='none'};
+$('lang').onclick=function(){L=L==='vi'?'en':'vi';var D=L==='vi'?VI:EN;$('t1').textContent=D.t1;$('skip').textContent=D.skip;$('replay').textContent=D.replay;openBtn.textContent=D.open;$('close').textContent=D.close;$('lh').textContent=D.lh;$('lang').textContent=D.lang;lb.innerHTML=D.lb;document.documentElement.lang=L};
 })();
 </script>
 </body>
