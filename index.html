@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>To the people I hold dear ♡</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<meta name="claude:search" content="Thiệp mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho bạn, bấm Mở để đọc thư, ảnh polaroid bay ra hai bên, có nhạc nền nhỏ và nút đổi tiếng Việt hoặc tiếng Anh. Giống e-card, graduation invitation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--pink:#db2777;--txt:#111827;--bg:#eaf2ff;--ink:#1e3a8a;--blue:#3b82f6;--paper:#ffffff;--soft:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -71,7 +70,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
     <p>Hy vọng bạn có thể đến nhé! Rất mong được gặp bạn vào ngày hôm ấy~</p>
     <div class="info">
       <p><b>Thời gian:</b> Ngày 27/12/2026, 10 giờ-12 giờ</p>
-      <p style="margin:0"><b>Địa điểm:</b> Trường Đại học Khoa học Tự Nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh.<br>Địa chỉ: 227 Nguyễn Văn Cừ, Phường 04, Quận 5, Thành phố Hồ Chí Minh, Việt Nam.<br>Link GG map: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p>
+      <p style="margin:0"><b>Địa điểm:</b> Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh.<br>Địa chỉ: 227 Nguyễn Văn Cừ, Phường 04, Quận 5, Thành phố Hồ Chí Minh, Việt Nam.<br>Link GG map: <a href="https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA" target="_blank" rel="noopener">https://maps.app.goo.gl/kDN4TuUxbAaR3W7RA</a></p>
     </div>
     <p class="sign" style="margin-top:12px">Thương mến,<br>Phạm Thị Kiều Nhi ♡</p>
     </div><button class="btn close" id="close" type="button">ĐÓNG</button>
@@ -156,7 +155,7 @@ function showPol(anim){
   var col=document.createElement('div');col.className='col '+(side?'dn':'up');
   for(var c=0;c<2;c++)set.forEach(function(sr,i){var el=document.createElement('div');el.className='pol';el.style.transform='rotate('+rots[i]+'deg)';var im=document.createElement('img');im.src=sr;im.alt='';el.appendChild(im);col.appendChild(el)});
   outer.appendChild(col);$('modal').appendChild(outer);pols.push(outer);
-  var dur=col.offsetHeight/2/28;col.style.animationDuration=dur+'s';col.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';
+  var dur=col.offsetHeight/2/40;col.style.animationDuration=dur+'s';col.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';
   if(anim&&outer.animate)outer.animate([{transform:'translateX('+(vw/2-(x+pw/2))+'px) scale(.2)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:1000,delay:400+side*200,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'});
  });
 }
