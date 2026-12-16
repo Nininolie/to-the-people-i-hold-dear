@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>To the people I hold dear ♡</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Thiệp mời tốt nghiệp hoạt hình pixel xanh dương và trắng. Một cô gái đưa phong thư cho bạn, bấm Mở để đọc thư, ảnh polaroid bay ra hai bên, có nhạc nền nhỏ và nút đổi tiếng Việt hoặc tiếng Anh. Giống e-card, graduation invitation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--pink:#db2777;--txt:#111827;--bg:#eaf2ff;--ink:#1e3a8a;--blue:#3b82f6;--paper:#ffffff;--soft:#eff6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -32,7 +33,13 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rend
 .info a{color:var(--blue);font-weight:bold;word-break:break-all}
 .sign{text-align:right;font-weight:bold;color:var(--pink)}
 .close{display:block;margin:12px auto 0}
-.pol{position:absolute;z-index:1;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--blue);padding:6px 6px 22px;pointer-events:none}
+.pol{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--blue);padding:6px 6px 22px;margin-bottom:18px}
+.colw{position:absolute;top:0;z-index:1;height:100%;pointer-events:none}
+.col{will-change:transform;animation:linear infinite}
+.up{animation-name:up}.dn{animation-name:dn}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes dn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.col{animation:none}}
 .pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
 </style>
 </head>
@@ -128,34 +135,32 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-/* ---------- Polaroid: ảnh lấy từ thư mục photos/ (1.jpg, 2.jpg ... tối đa 8) ---------- */
-var MAXP=8,EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'],PH=[],pols=[];
-function probe(i,done){var k=0;(function nx(){if(k>=EXT.length)return done();var s='photos/'+i+'.'+EXT[k++],im=new Image();im.onload=function(){PH[i]=s;done()};im.onerror=nx;im.src=s})()}
-var pend=MAXP;for(var i=1;i<=MAXP;i++)probe(i,function(){if(--pend===0)PH=PH.filter(Boolean)});
+/* ---------- Polaroid: ảnh lấy từ thư mục photos/ (1.jpg, 2.jpg ... tối đa 30) ---------- */
+var MAXP=30,EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG'],PH=[],pols=[];
+function probe(n){if(n>MAXP)return;var got=0;EXT.forEach(function(e){var src='photos/'+n+'.'+e,im=new Image();im.onload=function(){if(!got){got=1;PH.push(src);probe(n+1)}};im.src=src})}
+probe(1);
 function ph(c){var H=['0110110','1111111','1111111','0111110','0011100','0001000'],r='';for(var y=0;y<6;y++)for(var x=0;x<7;x++)if(H[y][x]==='1')r+='<rect x="'+(22+x*8)+'" y="'+(26+y*8)+'" width="8" height="8" fill="#fff"/>';return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="crispEdges"><rect width="100" height="100" fill="'+c+'"/>'+r+'</svg>')}
-function place(){
- var vw=innerWidth,vh=innerHeight,lw=Math.min(560,vw-32),zone=(vw-lw)/2,narrow=zone<130,n=Math.ceil(pols.length/2)||1;
- var pw=narrow?80:Math.min(150,zone-30);pw=Math.max(60,Math.min(pw,vh/n*0.78-22));
- pols.forEach(function(p){
-  var h=pw+16,x=narrow?(p.side?vw-pw*0.7-p.jx*12:-pw*0.3+p.jx*12):(p.side?vw-zone+8+(zone-pw-16)*p.jx:8+(zone-pw-16)*p.jx);
-  var cy=(p.slot+0.5)/n*vh+p.jy*(vh/n*0.12),y=Math.max(8,Math.min(vh-h-8,cy-h/2));
-  var e=p.el;e.style.width=pw+'px';e.style.left=x+'px';e.style.top=y+'px';e.style.transform='rotate('+p.rot+'deg)';
-  p.dx=vw/2-(x+pw/2);p.dy=vh/2-(y+h/2);
- });
-}
-function clearPol(){pols.forEach(function(p){p.el.remove()});pols=[]}
-function showPol(){
+function clearPol(){pols.forEach(function(e){e.remove()});pols=[]}
+function showPol(anim){
  clearPol();
- var narrow=innerWidth<700,list=PH.length?PH.slice(0,narrow?6:MAXP):['#bfdbfe','#fbcfe8','#a7f3d0','#fde68a','#c4b5fd','#fecaca'].map(ph);
- list.forEach(function(src,i){
-  var el=document.createElement('div');el.className='pol';var im=document.createElement('img');im.src=src;im.alt='';el.appendChild(im);$('modal').appendChild(el);
-  pols.push({el:el,side:i%2,slot:Math.floor(i/2),jx:Math.random(),jy:Math.random()*2-1,rot:(5+Math.random()*9)*(Math.random()<.5?-1:1)});
+ var vw=innerWidth,vh=innerHeight,lw=Math.min(560,vw-32),zone=(vw-lw)/2,narrow=zone<130;
+ var pw=narrow?76:Math.min(150,zone-24),src=PH.length?PH.slice():['#bfdbfe','#fbcfe8','#a7f3d0','#fde68a','#c4b5fd','#fecaca'].map(ph);
+ var halves=[[],[]];src.forEach(function(s,i){halves[i%2].push(s)});
+ if(!halves[1].length)halves[1]=halves[0].slice().reverse();
+ [0,1].forEach(function(side){
+  var list=halves[side],need=Math.ceil(vh/(pw+34))+1,set=[],rots=[];
+  for(var k=0;set.length<need;k++)set.push(list[k%list.length]);
+  set.forEach(function(){rots.push((Math.random()*14-7).toFixed(1))});
+  var x=narrow?(side?vw-pw*0.65:-pw*0.35):(side?vw-zone+(zone-pw)/2:(zone-pw)/2);
+  var outer=document.createElement('div');outer.className='colw';outer.style.left=x+'px';outer.style.width=pw+'px';
+  var col=document.createElement('div');col.className='col '+(side?'dn':'up');
+  for(var c=0;c<2;c++)set.forEach(function(sr,i){var el=document.createElement('div');el.className='pol';el.style.transform='rotate('+rots[i]+'deg)';var im=document.createElement('img');im.src=sr;im.alt='';el.appendChild(im);col.appendChild(el)});
+  outer.appendChild(col);$('modal').appendChild(outer);pols.push(outer);
+  var dur=col.offsetHeight/2/28;col.style.animationDuration=dur+'s';col.style.animationDelay='-'+(Math.random()*dur).toFixed(1)+'s';
+  if(anim&&outer.animate)outer.animate([{transform:'translateX('+(vw/2-(x+pw/2))+'px) scale(.2)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:1000,delay:400+side*200,easing:'cubic-bezier(.2,.9,.3,1.1)',fill:'backwards'});
  });
- place();
- var order=pols.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
- order.forEach(function(idx,k){var p=pols[idx];p.el.animate([{transform:'translate('+p.dx+'px,'+p.dy+'px) scale(.2) rotate(0deg)',opacity:0},{opacity:1,offset:.2},{transform:'translate(0,0) scale(1) rotate('+p.rot+'deg)',opacity:1}],{duration:900,delay:450+k*170,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'})});
 }
-addEventListener('resize',function(){if(pols.length)place()});
+addEventListener('resize',function(){if(pols.length)showPol(false)});
 
 /* ---------- Nhạc nền: file music.mp3 cùng thư mục với index.html ---------- */
 var au=null,muted=false,mus=$('mus');
@@ -172,7 +177,7 @@ mus.onclick=function(){if(!au)return;muted=!muted;au.muted=muted;mus.textContent
 /* ---------- Mở / đóng thư ---------- */
 var m=$('modal');
 function closeLetter(){m.classList.remove('on');clearPol();if(gs===null)gs=performance.now()}
-openBtn.onclick=function(){m.classList.add('on');showPol();startMusic()};
+openBtn.onclick=function(){m.classList.add('on');showPol(true);startMusic()};
 $('close').onclick=closeLetter;
 m.onclick=function(e){if(e.target===m)closeLetter()};
 $('skip').onclick=function(){start=performance.now()-5000};
